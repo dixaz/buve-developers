@@ -4,9 +4,10 @@ import App from './App.jsx'
 import AdminPanel from './admin/AdminPanel.jsx'
 
 const isAdminRoute =
-  window.location.pathname.replace(/\/+$/, '') === '/admin' ||
+  window.location.pathname.replace(/\/+$/, '').endsWith('/admin') ||
   window.location.hash === '#admin' ||
-  window.location.hash.startsWith('#/admin')
+  window.location.hash.startsWith('#/admin') ||
+  new URLSearchParams(window.location.search).has('admin')
 
 if (isAdminRoute) {
   document.body.classList.add('admin-mode')

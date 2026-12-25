@@ -177,6 +177,8 @@ export default function AdminPanel() {
     )
   }
 
+  const siteUrl = window.location.pathname.replace(/\/admin\/?$/i, '/') || './'
+
   if (!authChecked) {
     return (
       <div className="admin-page">
@@ -190,14 +192,14 @@ export default function AdminPanel() {
       <div className="admin-page">
         <header className="admin-header">
           <div className="admin-brand">
-            <img src="/logo.webp" alt="BUVE Developers" />
+            <img src="logo.webp" alt="BUVE Developers" />
             <div>
               <h1>Sri Angalamman Nagar — Admin</h1>
               <p>Plot Availability Management</p>
             </div>
           </div>
           <div className="admin-header-actions">
-            <a className="admin-btn" href="/">
+            <a className="admin-btn" href={siteUrl}>
               ← Back to 3D Site
             </a>
           </div>
@@ -248,14 +250,14 @@ export default function AdminPanel() {
     <div className="admin-page">
       <header className="admin-header">
         <div className="admin-brand">
-          <img src="/logo.webp" alt="BUVE Developers" />
+          <img src="logo.webp" alt="BUVE Developers" />
           <div>
             <h1>Sri Angalamman Nagar — Admin</h1>
             <p>Padiyampattu, Polur · Plot Availability Control</p>
           </div>
         </div>
         <div className="admin-header-actions">
-          <a className="admin-btn admin-btn-primary" href="/">
+          <a className="admin-btn admin-btn-primary" href={siteUrl}>
             View Live 3D / 2D Site
           </a>
           <button type="button" className="admin-btn" onClick={loadPlots} disabled={loading}>
