@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { plots, byId, palette } from './engine/plots.js'
+import { plots, byId, palette, applyPlotStatuses } from './engine/plots.js'
+import { fetchPlots } from './api.js'
 import view from './engine/viewer.js'
 import Icon from './components/Icon.jsx'
 import Header from './components/Header.jsx'
@@ -40,6 +41,7 @@ export default function App() {
   const [isWide, setIsWide] = useState(false)
   const [modalState, setModalState] = useState(null)
   const [walkTick, setWalkTick] = useState(0)
+  const [, setPlotsVersion] = useState(0)
 
   const stateRef = useRef({ mode, p, lastPlot, modalOpen: false })
   stateRef.current = { mode, p, lastPlot, modalOpen: Boolean(modalState) }
@@ -72,7 +74,7 @@ export default function App() {
     s => ({
       available: t('Available', 'கிடைக்கும்'),
       booked: t('Booked', 'முன்பதிவு'),
-      sold: t('Sold', 'விற்றது'),
+      sold: t('Sold Out', 'விற்கப்பட்டது'),
     }[s]),
     [t]
   )
@@ -95,6 +97,32 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = ta ? 'ta' : 'en'
   }, [ta])
+
+  const syncPlotsFromServer = useCallback(async () => {
+    try {
+      const data = await fetchPlots()
+      if (data?.plots) {
+        applyPlotStatuses(data.plots)
+        setPlotsVersion(v => v + 1)
+        view.invalidate()
+      }
+    } catch {
+      // Fallback gracefully to bundled plot data if backend is unreachable
+    }
+  }, [])
+
+  useEffect(() => {
+    syncPlotsFromServer()
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') syncPlotsFromServer()
+    }
+    window.addEventListener('focus', syncPlotsFromServer)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.removeEventListener('focus', syncPlotsFromServer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [syncPlotsFromServer])
 
   const switchTo = useCallback(m => {
     const cur = stateRef.current

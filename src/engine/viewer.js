@@ -207,8 +207,11 @@ export function createViewer() {
       }
     }
     if (selected) {
-      polygon(selected.shape, '#3f988550', '#123c31', W < 550 ? 3.5 : 5)
-      polygon(selected.shape, '#9dffa422', '#faffd4', W < 550 ? 1.5 : 2.1)
+      const selFill = selected.status === 'available' ? '#3f988550' : palette[selected.status][0] + '55'
+      const selStroke = selected.status === 'available' ? '#123c31' : palette[selected.status][1]
+      const selInnerFill = selected.status === 'available' ? '#9dffa422' : palette[selected.status][2] + '33'
+      polygon(selected.shape, selFill, selStroke, W < 550 ? 3.5 : 5)
+      polygon(selected.shape, selInnerFill, '#faffd4', W < 550 ? 1.5 : 2.1)
     }
     let pin
     for (const p of plots) {

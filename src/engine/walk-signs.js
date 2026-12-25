@@ -102,27 +102,27 @@ export function drawSigns(g,v,selected=null,hovered=null){
  for(let i=marks.length-1;i>=0;i--){
   const item=marks[i],{p,hull,chosen,hot}=item
   const key=chosen||hot
-  const color=chosen?'#ffcd56':hot?'#99ffd1':p.status==='available'?'#54e5ac':palette[p.status][0]
+  const color=chosen?(p.status==='available'?'#ffcd56':palette[p.status][0]):hot?(p.status==='available'?'#99ffd1':palette[p.status][0]):p.status==='available'?'#54e5ac':palette[p.status][0]
   g.beginPath()
   for(const [x,y] of hull)g.lineTo(x,y)
   g.closePath()
-  g.fillStyle=chosen?'#fdb52675':hot?'#13bf8a66':p.status==='available'?'#008c6225':color+'55'
+  g.fillStyle=chosen?(p.status==='available'?'#fdb52675':color+'88'):hot?(p.status==='available'?'#13bf8a66':color+'77'):p.status==='available'?'#008c6225':color+'55'
   g.fill()
-  g.strokeStyle=key?'#18372ecc':'#03493470'
+  g.strokeStyle=key?(p.status==='available'?'#18372ecc':palette[p.status][1]):p.status==='available'?'#03493470':palette[p.status][1]+'cc'
   g.lineWidth=key?5:2.4;g.stroke()
   if(key){
    g.shadowColor=color;g.shadowBlur=9
   }
-  g.strokeStyle=chosen?'#ffda6c':hot?'#e1fff2':'#baffdb'
+  g.strokeStyle=chosen?(p.status==='available'?'#ffda6c':palette[p.status][2]):hot?(p.status==='available'?'#e1fff2':palette[p.status][2]):p.status==='available'?'#baffdb':palette[p.status][2]
   g.lineWidth=key?3:1.27;g.stroke();g.shadowBlur=0
  }
  for(const m of marks){
-  const {x,y,h,a,b,chosen,hot}=m
+  const {x,y,h,a,b,p,chosen,hot}=m
   g.beginPath();g.moveTo(x,y+h/2-1);g.lineTo(a,b)
   g.strokeStyle='#12312a94';g.lineWidth=4;g.stroke()
   g.strokeStyle=chosen?'#ffda6f':'white';g.lineWidth=1.9;g.stroke()
   g.beginPath();g.arc(a,b,chosen||hot?5.3:3.8,0,Math.PI*2)
-  g.fillStyle=chosen?'#fbbf31':'#037253';g.fill()
+  g.fillStyle=chosen?(p.status==='available'?'#fbbf31':palette[p.status][1]):p.status==='available'?'#037253':palette[p.status][1];g.fill()
   g.strokeStyle='#fff';g.lineWidth=1.7;g.stroke()
  }
  for(let i=marks.length-1;i>=0;i--){
@@ -131,11 +131,11 @@ export function drawSigns(g,v,selected=null,hovered=null){
   if(g.roundRect)g.roundRect(x-w/2,y-h/2,w,h,9)
   else g.rect(x-w/2,y-h/2,w,h)
   g.shadowColor='#0b1d1b70';g.shadowBlur=9;g.shadowOffsetY=2
-  g.fillStyle=chosen?'#ffd66d':hot?'#f3fff9':p.status==='available'?'#00513ff7':palette[p.status][1]
+  g.fillStyle=chosen?(p.status==='available'?'#ffd66d':palette[p.status][1]):hot?(p.status==='available'?'#f3fff9':palette[p.status][1]):p.status==='available'?'#00513ff7':palette[p.status][1]
   g.fill()
-  g.shadowBlur=0;g.shadowOffsetY=0;g.strokeStyle=chosen?'#fffcdb':hot?'#08654d':'#fff'
+  g.shadowBlur=0;g.shadowOffsetY=0;g.strokeStyle=chosen?'#fffcdb':hot?(p.status==='available'?'#08654d':palette[p.status][2]):'#fff'
   g.lineWidth=chosen?2.3:1.6;g.stroke()
-  g.fillStyle=chosen||hot?'#093628':'#fff';g.textAlign='center';g.textBaseline='middle'
+  g.fillStyle=((chosen||hot)&&p.status==='available')?'#093628':'#fff';g.textAlign='center';g.textBaseline='middle'
   g.font='700 '+((compact?14:16)+(chosen?1:0))+'px DM,Arial,sans-serif'
   g.fillText(p.id,x,y+.6)
  }

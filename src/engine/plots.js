@@ -39,5 +39,15 @@ const d=[73.08,73.58,74.25,74.67,74.67];
 for(let [i,w] of [30,30,30,20.42].entries()){x-=w;front(13+i,[[x,308-d[i+1]],[x+w,308-d[i]],[x+w,308],[x,308]],i===3?'20′ 5″':w,['73′ 1″','73′ 7″','74′ 3″','74′ 8″'][i])}
 plots.sort((a,b)=>a.group.localeCompare(b.group)||a.n-b.n);
 export const byId=Object.fromEntries(plots.map(p=>[p.id,p]));
+export function applyPlotStatuses(serverPlots){
+ if(!Array.isArray(serverPlots))return;
+ for(const item of serverPlots){
+  const p=byId[item.plotId||item.id];
+  if(!p)continue;
+  if(item.status&&palette[item.status])p.status=item.status;
+  if('water'in item)p.water=item.water;
+  if('solar'in item)p.solar=item.solar;
+ }
+}
 export const north=[[-117,-24],[-99,-102],[-95,-99],[-15,-84.25],[15,-76.25],[75,-59.25],[135,-42.25],[171,-32],[170,-24]];
 export function inside([x,z],s){let h=false;for(let i=0,j=s.length-1;i<s.length;j=i++){const [a,b]=s[i],[c,d]=s[j];if((b>z)!=(d>z)&&x<(c-a)*(z-b)/(d-b)+a)h=!h}return h}
